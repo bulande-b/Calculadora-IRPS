@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculadora de INSS Moçambique — Desconto da Segurança Social</title>
+<meta name="description" content="Calcule a sua contribuição para o INSS em Moçambique. Veja o desconto de 3% do trabalhador, a quota da entidade empregadora e o que a Segurança Social lhe garante.">
+<meta name="keywords" content="INSS, INSS Moçambique, calcular INSS, contribuição INSS, segurança social Moçambique, desconto INSS salário">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://exemplo.co.mz/inss.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de INSS Moçambique — Segurança Social">
+<meta property="og:description" content="Calcule o desconto do INSS e veja o que a Segurança Social garante.">
+<meta property="og:locale" content="pt_MZ">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de INSS Moçambique","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":["pt-MZ","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"MZN"}}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{--ink:#0c1f17;--pine:#11362a;--moss:#2f6b4c;--paper:#f6f1e4;--paper-2:#efe7d4;--gold:#d59f33;--clay:#bb4a25;--line:rgba(12,31,23,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Spline Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:40}
+  .nav{display:flex;align-items:center;gap:12px;padding:13px 26px;max-width:1080px;margin:0 auto;position:relative}
+  .logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.15rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);flex-shrink:0}
+  .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(213,159,51,.22)}
+  .navtog{display:none}
+  .nav-menu{display:flex;gap:3px;margin-left:8px}
+  .nav-menu a{font-size:.89rem;text-decoration:none;color:var(--ink);opacity:.7;padding:7px 13px;border-radius:99px;transition:.13s;white-space:nowrap}
+  .nav-menu a:hover{opacity:1;background:rgba(12,31,23,.06)}
+  .nav-menu a.active{opacity:1;color:#fff;background:var(--moss);font-weight:600}
+  .nav-right{display:flex;align-items:center;gap:9px;margin-left:auto}
+  .lang{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 3px 3px 9px}
+  .lang .globe{font-size:.85rem;opacity:.6}
+  .lang button{border:none;background:transparent;cursor:pointer;font-family:'Spline Sans';font-size:.76rem;font-weight:600;letter-spacing:.04em;color:var(--ink);padding:5px 8px;border-radius:99px;opacity:.45;transition:.15s}
+  .lang button.on{background:var(--moss);color:#fff;opacity:1}
+  .btn-login{font-family:'Spline Sans';font-size:.85rem;font-weight:600;cursor:pointer;background:transparent;color:var(--ink);border:1.5px solid rgba(12,31,23,.3);padding:7px 14px 7px 11px;border-radius:99px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn-login:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn-login svg{display:block}
+  .userbox{display:none;align-items:center;gap:8px}
+  .avatar{width:30px;height:30px;border-radius:50%;background:var(--moss);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;font-family:'Bricolage Grotesque'}
+  .userbox .uname{font-size:.83rem;font-weight:500;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn-logout{border:1px solid var(--line);background:#fff;color:var(--ink);font-family:'Spline Sans';font-size:.78rem;cursor:pointer;padding:6px 11px;border-radius:99px}
+  .btn-logout:hover{border-color:var(--clay);color:var(--clay)}
+  .burger{display:none;flex-direction:column;gap:4px;width:38px;height:34px;border:1px solid var(--line);border-radius:9px;cursor:pointer;align-items:center;justify-content:center;background:#fff;flex-shrink:0}
+  .burger span{width:17px;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+  .navtog:checked~.nav-right .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .navtog:checked~.nav-right .burger span:nth-child(2){opacity:0}
+  .navtog:checked~.nav-right .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  @media(max-width:880px){
+    .nav{flex-wrap:wrap;gap:10px}
+    .nav-menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;margin:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 18px 16px;display:none;box-shadow:0 20px 30px -24px rgba(0,0,0,.5);z-index:45}
+    .navtog:checked~.nav-menu{display:flex}
+    .nav-menu a{padding:11px 12px;border-radius:9px;font-size:.95rem}
+    .burger{display:flex}
+    .btn-login .lbl{display:none}
+    .btn-login{padding:7px 9px}
+    .userbox .uname{max-width:74px}
+  }
+  .hero{background:var(--pine);color:var(--paper);position:relative;overflow:hidden;padding:60px 0 124px}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 360px at 82% -6%,rgba(213,159,51,.26),transparent 60%)}
+  .hero .wrap{position:relative}
+  .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+  .hero h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.05;letter-spacing:-.03em;max-width:17ch}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lede{margin-top:16px;max-width:52ch;opacity:.82;font-size:1.04rem}
+
+  .card{margin-top:-72px;position:relative;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -28px rgba(12,31,23,.55);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .card-in{padding:32px 30px}
+  .card-out{background:linear-gradient(155deg,#1f5039 0%,#11362a 52%,#0c1f17 100%);color:var(--paper);padding:32px 30px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+  .card-out::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 210px at 90% 4%,rgba(213,159,51,.22),transparent 64%);pointer-events:none}
+  .card-out>*{position:relative;z-index:1}
+  .panel-title{font-family:'Bricolage Grotesque';font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-bottom:20px}
+  .card-out .panel-title{opacity:.5}
+  .fld{margin-bottom:18px}
+  .fld label{display:block;font-size:.9rem;font-weight:500;margin-bottom:7px}
+  .inp{position:relative}
+  .inp input{width:100%;font-family:'Spline Sans';font-size:1.04rem;padding:13px 52px 13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+  .inp input:focus{outline:none;border-color:var(--moss);box-shadow:0 0 0 3px rgba(47,107,76,.16)}
+  .inp .suffix{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:.82rem;opacity:.45;font-weight:600;pointer-events:none}
+  .hint{font-size:.86rem;opacity:.62;margin-top:14px;line-height:1.5}
+  .res .lbl{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;opacity:.55}
+  .res .amt{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(2.2rem,6vw,3rem);letter-spacing:-.03em;color:var(--gold);line-height:1.05}
+  .res .amt small{font-size:.95rem;opacity:.6;font-weight:600}
+  .res .sub{font-size:.84rem;opacity:.58;margin-top:3px}
+  .splitbar{display:flex;height:14px;border-radius:99px;overflow:hidden;margin-top:22px}
+  .splitbar .s1{background:var(--gold)}
+  .splitbar .s2{background:var(--moss)}
+  .splegend{display:flex;gap:18px;margin-top:10px;font-size:.82rem;opacity:.8}
+  .splegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .ledger{margin-top:20px;border-top:1px solid rgba(246,241,228,.14);padding-top:6px}
+  .row{display:flex;justify-content:space-between;padding:8px 0;font-size:.92rem;border-bottom:1px solid rgba(246,241,228,.08)}
+  .row .k{opacity:.78}
+  .row .v{font-variant-numeric:tabular-nums;font-weight:500}
+  .row.total{margin-top:5px;padding-top:11px;border-top:1px solid rgba(246,241,228,.2);border-bottom:none;font-weight:600}
+  .row.total .v{color:var(--gold);font-family:'Bricolage Grotesque';font-size:1.05rem}
+
+  section.block{padding:64px 0}
+  .block.alt{background:var(--paper-2)}
+  .kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);font-weight:600;margin-bottom:12px}
+  h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.025em;line-height:1.14;margin-bottom:13px}
+  .block p.intro{max-width:64ch;opacity:.8;margin-bottom:26px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px}
+  .item .ic{width:38px;height:38px;border-radius:10px;background:rgba(47,107,76,.12);color:var(--moss);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .item h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.04rem;margin-bottom:5px}
+  .item p{font-size:.88rem;opacity:.72;line-height:1.5}
+  details{border-bottom:1px solid var(--line)}
+  summary{padding:17px 2px;cursor:pointer;font-weight:600;font-size:1.01rem;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:'Bricolage Grotesque';font-size:1.4rem;color:var(--moss);line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 2px 18px;opacity:.78;max-width:64ch}
+  .disclaimer{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:.87rem;opacity:.85;margin-top:24px;display:flex;gap:12px;line-height:1.55}
+  .disclaimer .mark{font-size:1.15rem;flex-shrink:0}
+
+  footer{background:var(--ink);color:var(--paper);padding:46px 0 30px;font-size:.86rem}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:26px}
+  .foot-grid .logo{font-size:1.1rem;color:var(--paper)}
+  .foot-tag{font-size:.86rem;opacity:.5;max-width:34ch;margin-top:11px}
+  .foot-links{display:flex;gap:24px;padding-top:5px}
+  .foot-links a{color:var(--paper);text-decoration:none;opacity:.6;font-size:.9rem}
+  .foot-links a:hover{opacity:1;color:var(--gold)}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(246,241,228,.12);padding-top:22px;font-size:.79rem;opacity:.42}
+
+  .fade{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .fade.d1{animation-delay:.08s}.fade.d2{animation-delay:.16s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(max-width:760px){
+    .card{grid-template-columns:1fr;margin-top:-60px}
+    .nav-links{display:none}
+    .hero{padding:46px 0 110px}
+    .grid3{grid-template-columns:1fr}
+    .foot-grid,.foot-bottom{flex-direction:column;gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="index.html" class="logo"><span class="dot"></span><span data-i18n="brand">Calculadora&nbsp;IRPS</span></a>
+    <input type="checkbox" id="navtog" class="navtog">
+    <div class="nav-menu">
+      <a href="index.html" data-i18n="navHome">Calculadora</a>
+      <a href="salario-minimo.html" data-i18n="navMin">Salário Mínimo</a>
+      <a href="tsu.html" data-i18n="navTsu">TSU</a>
+      <a href="inss.html" class="active" data-i18n="navInss">INSS</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang">
+        <span class="globe">🌐</span>
+        <button id="pt" class="on" onclick="setLang('pt')">PT</button>
+        <button id="en" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="openAuth('login')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>
+        <span class="lbl" data-i18n="login">Entrar</span>
+      </button>
+      <div class="userbox" id="userBox">
+        <div class="avatar" id="avatar">?</div>
+        <span class="uname" id="uname"></span>
+        <button class="btn-logout" id="logoutBtn" data-i18n="logout">Sair</button>
+      </div>
+      <label for="navtog" class="burger" aria-label="Menu"><span></span><span></span><span></span></label>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow fade" data-i18n="eyebrow">Moçambique · Segurança Social</div>
+    <h1 class="fade d1" data-i18n="h1">Quanto desconta para o <em>INSS</em>?</h1>
+    <p class="lede fade d2" data-i18n="lede">Calcule a sua contribuição mensal para a Segurança Social e veja a quota que a entidade empregadora paga por si.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card fade d2">
+    <div class="card-in">
+      <div class="panel-title" data-i18n="calcTitle">O seu salário</div>
+      <div class="fld">
+        <label for="sal" data-i18n="lblSal">Salário ilíquido mensal</label>
+        <div class="inp"><input id="sal" type="text" inputmode="numeric" value="20 000" autocomplete="off"><span class="suffix">MT</span></div>
+      </div>
+      <p class="hint" data-i18n="hint">O INSS incide sobre o salário ilíquido. O trabalhador contribui com 3% e a entidade empregadora acrescenta 4%, num total de 7% canalizado para a Segurança Social.</p>
+    </div>
+    <div class="card-out">
+      <div class="panel-title" data-i18n="resTitle">A sua contribuição</div>
+      <div class="res">
+        <div class="lbl" data-i18n="resLbl">Desconto do trabalhador (3%)</div>
+        <div class="amt"><span id="func">0</span> <small>MT / mês</small></div>
+        <div class="sub" id="annual">—</div>
+      </div>
+      <div class="splitbar"><div class="s1" style="width:42.85%"></div><div class="s2" style="width:57.15%"></div></div>
+      <div class="splegend">
+        <span><i style="background:var(--gold)"></i><span data-i18n="legFunc">Trabalhador 3%</span></span>
+        <span><i style="background:var(--moss)"></i><span data-i18n="legEmpr">Empregador 4%</span></span>
+      </div>
+      <div class="ledger">
+        <div class="row"><span class="k" data-i18n="rFunc">Trabalhador (3%)</span><span class="v" id="vFunc">0</span></div>
+        <div class="row"><span class="k" data-i18n="rEmpr">Entidade empregadora (4%)</span><span class="v" id="vEmpr">0</span></div>
+        <div class="row total"><span class="k" data-i18n="rTotal">Total para o INSS (7%)</span><span class="v" id="vTotal">0</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="kicker" data-i18n="kWhat">O essencial</div>
+    <h2 data-i18n="hWhat">O que o INSS lhe garante</h2>
+    <p class="intro" data-i18n="pWhat">O Instituto Nacional de Segurança Social gere o sistema de protecção social obrigatória dos trabalhadores do sector privado. A contribuição mensal dá direito a um conjunto de prestações ao trabalhador inscrito e à sua família.</p>
+    <div class="grid3">
+      <div class="item">
+        <div class="ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>
+        </div>
+        <h3 data-i18n="i1t">Pensão de velhice</h3>
+        <p data-i18n="i1d">Um rendimento mensal ao atingir a idade de reforma, após o período mínimo de contribuição.</p>
+      </div>
+      <div class="item">
+        <div class="ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg>
+        </div>
+        <h3 data-i18n="i2t">Doença e maternidade</h3>
+        <p data-i18n="i2d">Subsídios em caso de doença, acidente ou licença de maternidade que impeçam o trabalho.</p>
+      </div>
+      <div class="item">
+        <div class="ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        </div>
+        <h3 data-i18n="i3t">Sobrevivência e invalidez</h3>
+        <p data-i18n="i3d">Protecção à família em caso de morte do contribuinte e pensão por invalidez permanente.</p>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <span class="mark">⚠️</span>
+      <span data-i18n="disc">Esta página é informativa. As taxas e o direito a prestações regem-se pela legislação da segurança social obrigatória. Para a sua situação concreta, contacte o INSS ou a sua entidade empregadora.</span>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="kicker" data-i18n="kFaq">Perguntas frequentes</div>
+    <h2 data-i18n="hFaq">Dúvidas sobre o INSS</h2>
+    <div style="margin-top:22px" id="faqList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="index.html" class="logo"><span class="dot"></span><span data-i18n="brand">Calculadora&nbsp;IRPS</span></a>
+      <p class="foot-tag" data-i18n="footTag">Estimativa gratuita de IRPS, INSS e salário líquido em Moçambique.</p>
+    </div>
+    <nav class="foot-links">
+      <a href="index.html" data-i18n="navHome">Calculadora</a>
+      <a href="salario-minimo.html" data-i18n="navMin">Salário Mínimo</a>
+      <a href="tsu.html" data-i18n="navTsu">TSU</a>
+      <a href="inss.html" data-i18n="navInss">INSS</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span data-i18n="foot1">© 2026 Calculadora IRPS · Ferramenta informativa não oficial</span>
+    <span data-i18n="foot2">Feito para Moçambique</span>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="auth.js"></script>
+<script>
+/* ===== Taxas de contribuição para o INSS (editar só aqui) ===== */
+const TX_FUNC = 0.03;  /* trabalhador */
+const TX_EMPR = 0.04;  /* entidade empregadora */
+
+const I18N = {
+  pt:{
+    brand:"Calculadora&nbsp;IRPS", navHome:"Calculadora", navMin:"Salário Mínimo", navTsu:"TSU", navInss:"INSS",
+    login:"Entrar", signup:"Criar conta", logout:"Sair",
+    eyebrow:"Moçambique · Segurança Social",
+    h1:"Quanto desconta para o <em>INSS</em>?",
+    lede:"Calcule a sua contribuição mensal para a Segurança Social e veja a quota que a entidade empregadora paga por si.",
+    calcTitle:"O seu salário", lblSal:"Salário ilíquido mensal",
+    hint:"O INSS incide sobre o salário ilíquido. O trabalhador contribui com 3% e a entidade empregadora acrescenta 4%, num total de 7% canalizado para a Segurança Social.",
+    resTitle:"A sua contribuição", resLbl:"Desconto do trabalhador (3%)",
+    legFunc:"Trabalhador 3%", legEmpr:"Empregador 4%",
+    rFunc:"Trabalhador (3%)", rEmpr:"Entidade empregadora (4%)", rTotal:"Total para o INSS (7%)",
+    annual:n=>n+" MT por ano (×12)",
+    kWhat:"O essencial", hWhat:"O que o INSS lhe garante",
+    pWhat:"O Instituto Nacional de Segurança Social gere o sistema de protecção social obrigatória dos trabalhadores do sector privado. A contribuição mensal dá direito a um conjunto de prestações ao trabalhador inscrito e à sua família.",
+    i1t:"Pensão de velhice", i1d:"Um rendimento mensal ao atingir a idade de reforma, após o período mínimo de contribuição.",
+    i2t:"Doença e maternidade", i2d:"Subsídios em caso de doença, acidente ou licença de maternidade que impeçam o trabalho.",
+    i3t:"Sobrevivência e invalidez", i3d:"Protecção à família em caso de morte do contribuinte e pensão por invalidez permanente.",
+    disc:"Esta página é informativa. As taxas e o direito a prestações regem-se pela legislação da segurança social obrigatória. Para a sua situação concreta, contacte o INSS ou a sua entidade empregadora.",
+    kFaq:"Perguntas frequentes", hFaq:"Dúvidas sobre o INSS",
+    footTag:"Estimativa gratuita de IRPS, INSS e salário líquido em Moçambique.",
+    foot1:"© 2026 Double B Technologies · Ferramenta informativa não oficial",
+    foot2:"Feito para Moçambique",
+    faq:[
+      ["O desconto do INSS sai do meu salário?","Sim. Os 3% do trabalhador são retidos do salário ilíquido pela entidade empregadora. Os 4% do empregador são pagos por este, não saem do seu salário — mas também são feitos em seu nome."],
+      ["O INSS é o mesmo que o IRPS?","Não. O IRPS é um imposto sobre o rendimento que vai para o Estado. O INSS é uma contribuição para a Segurança Social, que financia pensões e subsídios. Ambos são descontados do salário, mas têm fins diferentes."],
+      ["Quem é abrangido pelo INSS?","O INSS cobre os trabalhadores por conta de outrem do sector privado. Os funcionários e agentes do Estado têm um subsistema próprio de previdência social."]
+    ]
+  },
+  en:{
+    brand:"IRPS&nbsp;Calculator", navHome:"Calculator", navMin:"Minimum Wage", navTsu:"TSU", navInss:"INSS",
+    login:"Log in", signup:"Sign up", logout:"Log out",
+    eyebrow:"Mozambique · Social Security",
+    h1:"How much do you pay to <em>INSS</em>?",
+    lede:"Work out your monthly Social Security contribution and see the share your employer pays on your behalf.",
+    calcTitle:"Your salary", lblSal:"Monthly gross salary",
+    hint:"INSS is charged on the gross salary. The employee contributes 3% and the employer adds 4%, for a total of 7% channelled to Social Security.",
+    resTitle:"Your contribution", resLbl:"Employee deduction (3%)",
+    legFunc:"Employee 3%", legEmpr:"Employer 4%",
+    rFunc:"Employee (3%)", rEmpr:"Employer (4%)", rTotal:"Total to INSS (7%)",
+    annual:n=>n+" MT per year (×12)",
+    kWhat:"The essentials", hWhat:"What INSS guarantees you",
+    pWhat:"The National Social Security Institute runs the compulsory social protection system for private-sector workers. The monthly contribution entitles the registered worker and their family to a set of benefits.",
+    i1t:"Old-age pension", i1d:"A monthly income on reaching retirement age, after the minimum contribution period.",
+    i2t:"Sickness & maternity", i2d:"Allowances for sickness, accident or maternity leave that prevent you from working.",
+    i3t:"Survivors & disability", i3d:"Protection for the family if the contributor dies, and a pension for permanent disability.",
+    disc:"This page is informational. Rates and entitlement to benefits are governed by compulsory social security law. For your specific situation, contact INSS or your employer.",
+    kFaq:"Frequently asked questions", hFaq:"Questions about INSS",
+    footTag:"Free estimate of IRPS, INSS and net salary in Mozambique.",
+    foot1:"© 2026 Double B Technologies · Unofficial informational tool",
+    foot2:"Made for Mozambique",
+    faq:[
+      ["Does the INSS deduction come out of my salary?","Yes. The employee's 3% is withheld from the gross salary by the employer. The employer's 4% is paid by them — it does not come out of your salary, but it is also made on your behalf."],
+      ["Is INSS the same as IRPS?","No. IRPS is an income tax that goes to the State. INSS is a Social Security contribution that funds pensions and allowances. Both are deducted from the salary, but they serve different purposes."],
+      ["Who is covered by INSS?","INSS covers private-sector employees. State employees and agents have their own social security subsystem."]
+    ]
+  }
+};
+
+let lang='pt';
+const fmt=n=>Math.round(n).toLocaleString('pt-PT').replace(/\u00A0/g,' ');
+const num=s=>Number(String(s).replace(/[^\d.]/g,''))||0;
+
+function buildFaq(){
+  const list=document.getElementById('faqList'); list.innerHTML='';
+  I18N[lang].faq.forEach((qa,i)=>{
+    const d=document.createElement('details'); if(i===0)d.open=true;
+    d.innerHTML='<summary>'+qa[0]+'</summary><p>'+qa[1]+'</p>';
+    list.appendChild(d);
+  });
+}
+function render(){
+  const t=I18N[lang];
+  const sal=num(document.getElementById('sal').value);
+  const f=sal*TX_FUNC, e=sal*TX_EMPR;
+  document.getElementById('func').textContent=fmt(f);
+  document.getElementById('vFunc').textContent=fmt(f)+' MT';
+  document.getElementById('vEmpr').textContent=fmt(e)+' MT';
+  document.getElementById('vTotal').textContent=fmt(f+e)+' MT';
+  document.getElementById('annual').textContent=t.annual(fmt(f*12));
+}
+function setLang(l){
+  lang=l;
+  if(window.authSetLang)authSetLang(l);
+  document.documentElement.lang=(l==='pt')?'pt-MZ':'en';
+  document.getElementById('pt').classList.toggle('on',l==='pt');
+  document.getElementById('en').classList.toggle('on',l==='en');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(typeof I18N[l][k]==='string') el.innerHTML=I18N[l][k];
+  });
+  document.title=(l==='pt')
+    ?'Calculadora de INSS Moçambique — Desconto da Segurança Social'
+    :'INSS Calculator Mozambique — Social Security Contribution';
+  buildFaq(); render();
+}
+
+document.getElementById('sal').addEventListener('input',e=>{
+  const raw=e.target.value.replace(/[^\d]/g,'');
+  e.target.value=raw?Number(raw).toLocaleString('pt-PT').replace(/\u00A0/g,' '):'';
+  render();
+});
+setLang('pt');
+</script>
+</body>
+</html>

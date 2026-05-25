@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TSU Moçambique — Tabela Salarial Única e Calculadora de Enquadramento</title>
+<meta name="description" content="O que é a Tabela Salarial Única (TSU) da Função Pública de Moçambique e calculadora da pontuação de enquadramento por carreira e tempo de serviço.">
+<meta name="keywords" content="TSU, Tabela Salarial Única, TSU Moçambique, enquadramento TSU, níveis salariais TSU, calculadora TSU, função pública Moçambique salário">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://exemplo.co.mz/tsu.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TSU Moçambique — Tabela Salarial Única e Enquadramento">
+<meta property="og:description" content="Entenda a TSU e calcule a sua pontuação de enquadramento.">
+<meta property="og:locale" content="pt_MZ">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de Enquadramento TSU","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":["pt-MZ","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"MZN"}}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{--ink:#0c1f17;--pine:#11362a;--moss:#2f6b4c;--paper:#f6f1e4;--paper-2:#efe7d4;--gold:#d59f33;--clay:#bb4a25;--line:rgba(12,31,23,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Spline Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:40}
+  .nav{display:flex;align-items:center;gap:12px;padding:13px 26px;max-width:1080px;margin:0 auto;position:relative}
+  .logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.15rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);flex-shrink:0}
+  .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(213,159,51,.22)}
+  .navtog{display:none}
+  .nav-menu{display:flex;gap:3px;margin-left:8px}
+  .nav-menu a{font-size:.89rem;text-decoration:none;color:var(--ink);opacity:.7;padding:7px 13px;border-radius:99px;transition:.13s;white-space:nowrap}
+  .nav-menu a:hover{opacity:1;background:rgba(12,31,23,.06)}
+  .nav-menu a.active{opacity:1;color:#fff;background:var(--moss);font-weight:600}
+  .nav-right{display:flex;align-items:center;gap:9px;margin-left:auto}
+  .lang{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 3px 3px 9px}
+  .lang .globe{font-size:.85rem;opacity:.6}
+  .lang button{border:none;background:transparent;cursor:pointer;font-family:'Spline Sans';font-size:.76rem;font-weight:600;letter-spacing:.04em;color:var(--ink);padding:5px 8px;border-radius:99px;opacity:.45;transition:.15s}
+  .lang button.on{background:var(--moss);color:#fff;opacity:1}
+  .btn-login{font-family:'Spline Sans';font-size:.85rem;font-weight:600;cursor:pointer;background:transparent;color:var(--ink);border:1.5px solid rgba(12,31,23,.3);padding:7px 14px 7px 11px;border-radius:99px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn-login:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn-login svg{display:block}
+  .userbox{display:none;align-items:center;gap:8px}
+  .avatar{width:30px;height:30px;border-radius:50%;background:var(--moss);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;font-family:'Bricolage Grotesque'}
+  .userbox .uname{font-size:.83rem;font-weight:500;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn-logout{border:1px solid var(--line);background:#fff;color:var(--ink);font-family:'Spline Sans';font-size:.78rem;cursor:pointer;padding:6px 11px;border-radius:99px}
+  .btn-logout:hover{border-color:var(--clay);color:var(--clay)}
+  .burger{display:none;flex-direction:column;gap:4px;width:38px;height:34px;border:1px solid var(--line);border-radius:9px;cursor:pointer;align-items:center;justify-content:center;background:#fff;flex-shrink:0}
+  .burger span{width:17px;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+  .navtog:checked~.nav-right .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .navtog:checked~.nav-right .burger span:nth-child(2){opacity:0}
+  .navtog:checked~.nav-right .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  @media(max-width:880px){
+    .nav{flex-wrap:wrap;gap:10px}
+    .nav-menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;margin:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 18px 16px;display:none;box-shadow:0 20px 30px -24px rgba(0,0,0,.5);z-index:45}
+    .navtog:checked~.nav-menu{display:flex}
+    .nav-menu a{padding:11px 12px;border-radius:9px;font-size:.95rem}
+    .burger{display:flex}
+    .btn-login .lbl{display:none}
+    .btn-login{padding:7px 9px}
+    .userbox .uname{max-width:74px}
+  }
+  .hero{background:var(--pine);color:var(--paper);position:relative;overflow:hidden;padding:60px 0 124px}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 360px at 82% -6%,rgba(213,159,51,.26),transparent 60%)}
+  .hero .wrap{position:relative}
+  .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+  .hero h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.05;letter-spacing:-.03em;max-width:17ch}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lede{margin-top:16px;max-width:52ch;opacity:.82;font-size:1.04rem}
+
+  .card{margin-top:-72px;position:relative;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -28px rgba(12,31,23,.55);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .card-in{padding:32px 30px}
+  .card-out{background:linear-gradient(155deg,#1f5039 0%,#11362a 52%,#0c1f17 100%);color:var(--paper);padding:32px 30px;position:relative;overflow:hidden}
+  .card-out::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 210px at 90% 4%,rgba(213,159,51,.22),transparent 64%);pointer-events:none}
+  .card-out>*{position:relative;z-index:1}
+  .panel-title{font-family:'Bricolage Grotesque';font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-bottom:20px}
+  .card-out .panel-title{opacity:.5}
+  .fld{margin-bottom:18px}
+  .fld label{display:block;font-size:.9rem;font-weight:500;margin-bottom:7px}
+  .fld select{width:100%;font-family:'Spline Sans';font-size:1rem;padding:13px 36px 13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);appearance:none;cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%232f6b4c' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 14px center}
+  .fld select:focus{outline:none;border-color:var(--moss);box-shadow:0 0 0 3px rgba(47,107,76,.16)}
+  .res .lbl{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;opacity:.55}
+  .res .amt{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(2.4rem,7vw,3.4rem);letter-spacing:-.03em;color:var(--gold);line-height:1.05}
+  .res .sub{font-size:.86rem;opacity:.6;margin-top:3px}
+  .ledger{margin-top:22px;border-top:1px solid rgba(246,241,228,.14);padding-top:6px}
+  .row{display:flex;justify-content:space-between;padding:8px 0;font-size:.92rem;border-bottom:1px solid rgba(246,241,228,.08)}
+  .row .k{opacity:.78}
+  .row .v{font-variant-numeric:tabular-nums;font-weight:500}
+  .row.total{margin-top:5px;padding-top:11px;border-top:1px solid rgba(246,241,228,.2);border-bottom:none;font-weight:600}
+  .row.total .v{color:var(--gold);font-family:'Bricolage Grotesque';font-size:1.05rem}
+  .badge{display:flex;gap:8px;margin-top:16px;font-size:.78rem;background:rgba(213,159,51,.13);color:var(--gold);padding:9px 12px;border-radius:10px;line-height:1.45}
+
+  section.block{padding:64px 0}
+  .block.alt{background:var(--paper-2)}
+  .kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);font-weight:600;margin-bottom:12px}
+  h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.025em;line-height:1.14;margin-bottom:13px}
+  .block p.intro{max-width:64ch;opacity:.8;margin-bottom:24px}
+  .block p.body{max-width:64ch;opacity:.8;margin-bottom:14px}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;flex:1;min-width:150px}
+  .stat .n{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.7rem;color:var(--moss);letter-spacing:-.02em}
+  .stat .c{font-size:.85rem;opacity:.65;margin-top:2px}
+  table.ct{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  table.ct th{background:var(--pine);color:var(--paper);text-align:left;padding:12px 15px;font-weight:500;font-size:.81rem}
+  table.ct th:last-child,table.ct td:last-child{text-align:right}
+  table.ct td{padding:10px 15px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+  table.ct tr.wsum td{background:var(--paper-2);font-weight:600}
+  table.ct tr.active td{background:rgba(213,159,51,.18);font-weight:700}
+  .chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px 8px;margin-bottom:16px}
+  .chart svg{width:100%;height:auto;display:block}
+  .chart .bar{fill:var(--moss);transition:fill .15s}
+  .chart .bar.on{fill:var(--gold)}
+  .chart .gl{stroke:var(--line);stroke-width:1}
+  .chart .cx,.chart .cy{fill:var(--ink);opacity:.5;font-size:10px;font-family:'Spline Sans',sans-serif}
+  .chart .cx{text-anchor:middle}
+  .chart .cy{text-anchor:end}
+  .disclaimer{background:#fff;border:1px solid var(--line);border-left:3px solid var(--clay);border-radius:12px;padding:18px 20px;font-size:.87rem;opacity:.9;margin-top:24px;display:flex;gap:12px;line-height:1.55}
+  .disclaimer .mark{font-size:1.15rem;flex-shrink:0}
+  details{border-bottom:1px solid var(--line)}
+  summary{padding:17px 2px;cursor:pointer;font-weight:600;font-size:1.01rem;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:'Bricolage Grotesque';font-size:1.4rem;color:var(--moss);line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 2px 18px;opacity:.78;max-width:64ch}
+
+  footer{background:var(--ink);color:var(--paper);padding:46px 0 30px;font-size:.86rem}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:26px}
+  .foot-grid .logo{font-size:1.1rem;color:var(--paper)}
+  .foot-tag{font-size:.86rem;opacity:.5;max-width:34ch;margin-top:11px}
+  .foot-links{display:flex;gap:24px;padding-top:5px}
+  .foot-links a{color:var(--paper);text-decoration:none;opacity:.6;font-size:.9rem}
+  .foot-links a:hover{opacity:1;color:var(--gold)}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(246,241,228,.12);padding-top:22px;font-size:.79rem;opacity:.42}
+
+  .fade{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .fade.d1{animation-delay:.08s}.fade.d2{animation-delay:.16s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(max-width:760px){
+    .card{grid-template-columns:1fr;margin-top:-60px}
+    .nav-links{display:none}
+    .hero{padding:46px 0 110px}
+    .foot-grid,.foot-bottom{flex-direction:column;gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="index.html" class="logo"><span class="dot"></span><span data-i18n="brand">Calculadora&nbsp;IRPS</span></a>
+    <input type="checkbox" id="navtog" class="navtog">
+    <div class="nav-menu">
+      <a href="index.html" data-i18n="navHome">Calculadora</a>
+      <a href="salario-minimo.html" data-i18n="navMin">Salário Mínimo</a>
+      <a href="tsu.html" class="active" data-i18n="navTsu">TSU</a>
+      <a href="inss.html" data-i18n="navInss">INSS</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang">
+        <span class="globe">🌐</span>
+        <button id="pt" class="on" onclick="setLang('pt')">PT</button>
+        <button id="en" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="openAuth('login')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>
+        <span class="lbl" data-i18n="login">Entrar</span>
+      </button>
+      <div class="userbox" id="userBox">
+        <div class="avatar" id="avatar">?</div>
+        <span class="uname" id="uname"></span>
+        <button class="btn-logout" id="logoutBtn" data-i18n="logout">Sair</button>
+      </div>
+      <label for="navtog" class="burger" aria-label="Menu"><span></span><span></span><span></span></label>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow fade" data-i18n="eyebrow">Moçambique · Função Pública</div>
+    <h1 class="fade d1" data-i18n="h1">Tabela Salarial Única e o seu <em>enquadramento</em></h1>
+    <p class="lede fade d2" data-i18n="lede">Entenda a TSU e estime a sua pontuação de enquadramento a partir da carreira e do tempo de serviço, segundo os critérios oficiais.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card fade d2">
+    <div class="card-in">
+      <div class="panel-title" data-i18n="calcTitle">Calculadora de enquadramento</div>
+      <div class="fld">
+        <label for="carreira" data-i18n="lblCar">Carreira profissional</label>
+        <select id="carreira"></select>
+      </div>
+      <div class="fld">
+        <label for="tcar" data-i18n="lblTcar">Tempo efectivo na carreira</label>
+        <select id="tcar"></select>
+      </div>
+      <div class="fld">
+        <label for="tserv" data-i18n="lblTserv">Tempo de serviço na Administração Pública</label>
+        <select id="tserv"></select>
+      </div>
+    </div>
+    <div class="card-out">
+      <div class="panel-title" data-i18n="resTitle">Resultado estimado</div>
+      <div class="res">
+        <div class="lbl" data-i18n="resLbl">Vencimento de referência estimado</div>
+        <div class="amt"><span id="salario">—</span> <small>MT</small></div>
+        <div class="sub" id="nivelTxt">—</div>
+      </div>
+      <div class="ledger">
+        <div class="row"><span class="k" data-i18n="rCar">Carreira (55%)</span><span class="v" id="pCar">0</span></div>
+        <div class="row"><span class="k" data-i18n="rTcar">Tempo na carreira (25%)</span><span class="v" id="pTcar">0</span></div>
+        <div class="row"><span class="k" data-i18n="rTserv">Tempo de serviço (20%)</span><span class="v" id="pTserv">0</span></div>
+        <div class="row total"><span class="k" data-i18n="rTotal">Pontuação ponderada</span><span class="v" id="pTotal">0</span></div>
+      </div>
+      <div class="badge" id="warn">⚠️ <span data-i18n="warn">Estimativa educativa. O enquadramento oficial é gerado pela plataforma e-SNGRH e validado pelo seu sector de Recursos Humanos.</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="kicker" data-i18n="kWhat">O essencial</div>
+    <h2 data-i18n="hWhat">O que é a Tabela Salarial Única?</h2>
+    <p class="intro" data-i18n="pWhat1">A TSU é o instrumento que organiza, numa só estrutura, os níveis de remuneração de todos os funcionários e agentes do Estado da administração directa e indirecta. Foi criada pela Lei n.º 5/2022 para corrigir desequilíbrios salariais e substituir dezenas de tabelas e suplementos por um sistema único.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">21</div><div class="c" data-i18n="s1">níveis salariais</div></div>
+      <div class="stat"><div class="n">63</div><div class="c" data-i18n="s2">salários (3 escalões por nível)</div></div>
+      <div class="stat"><div class="n">8.758 MT</div><div class="c" data-i18n="s3">salário mínimo da Função Pública</div></div>
+      <div class="stat"><div class="n">131.758 MT</div><div class="c" data-i18n="s4">topo da tabela (nível 21)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="kicker" data-i18n="kCrit">Como funciona</div>
+    <h2 data-i18n="hCrit">Os critérios de enquadramento</h2>
+    <p class="intro" data-i18n="pCrit">Para os funcionários e agentes do Estado, o enquadramento resulta de três critérios, cada um com um peso. A soma das pontuações ponderadas é depois comparada com a tabela de somatórios para se obter o nível. Estes são os pesos e pontos definidos no Anexo I do Decreto n.º 50/2022.</p>
+    <table class="ct">
+      <thead><tr>
+        <th data-i18n="cCrit">Critério</th>
+        <th data-i18n="cWeight">Peso</th>
+        <th data-i18n="cMax">Pontuação ponderada máxima</th>
+      </tr></thead>
+      <tbody>
+        <tr><td data-i18n="ct1">Carreira profissional</td><td>55%</td><td>59,70</td></tr>
+        <tr><td data-i18n="ct2">Tempo efectivo na carreira</td><td>25%</td><td>13,50</td></tr>
+        <tr><td data-i18n="ct3">Tempo de serviço na Administração Pública</td><td>20%</td><td>10,80</td></tr>
+        <tr class="wsum"><td data-i18n="ct4">Total possível</td><td>100%</td><td>84,00</td></tr>
+      </tbody>
+    </table>
+    <div class="disclaimer">
+      <span class="mark">⚠️</span>
+      <span data-i18n="disc">Esta calculadora estima a pontuação e o nível com base nos critérios do Anexo I. Não é um documento oficial. O enquadramento real de cada funcionário é gerado pela plataforma e-SNGRH e deve ser validado junto do sector de Recursos Humanos, conforme o Decreto n.º 50/2022. Em caso de divergência, a reclamação segue para a Comissão Interministerial.</span>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="kicker" data-i18n="kTable">Tabela base</div>
+    <h2 data-i18n="hTable">Os 21 níveis da TSU e os vencimentos</h2>
+    <p class="intro" data-i18n="pTable">Vencimento de referência de cada nível da Tabela Salarial Única, segundo os valores em vigor consolidados pelo Ministério da Economia e Finanças. A linha destacada corresponde ao nível estimado na calculadora acima.</p>
+    <div class="chart" id="chart"></div>
+    <table class="ct" id="tsuTable">
+      <thead><tr>
+        <th data-i18n="cLevel">Nível salarial</th>
+        <th data-i18n="cSalary">Vencimento de referência</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="disclaimer">
+      <span class="mark">⚠️</span>
+      <span data-i18n="discT">Valores de referência da tabela base, informativos. Não incluem suplementos nem o subsídio de ajustamento da TSU, atribuído individualmente para garantir que nenhum funcionário receba menos do que auferia antes da reforma. Confirme sempre o valor na sua folha de salário.</span>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="kicker" data-i18n="kFaq">Perguntas frequentes</div>
+    <h2 data-i18n="hFaq">Dúvidas sobre a TSU</h2>
+    <div style="margin-top:22px" id="faqList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="index.html" class="logo"><span class="dot"></span><span data-i18n="brand">Calculadora&nbsp;IRPS</span></a>
+      <p class="foot-tag" data-i18n="footTag">Estimativa gratuita de IRPS, INSS e salário líquido em Moçambique.</p>
+    </div>
+    <nav class="foot-links">
+      <a href="index.html" data-i18n="navHome">Calculadora</a>
+      <a href="salario-minimo.html" data-i18n="navMin">Salário Mínimo</a>
+      <a href="tsu.html" data-i18n="navTsu">TSU</a>
+      <a href="inss.html" data-i18n="navInss">INSS</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span data-i18n="foot1">© 2026 Calculadora IRPS · Ferramenta informativa não oficial</span>
+    <span data-i18n="foot2">Feito para Moçambique</span>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="auth.js"></script>
+<script>
+/* ===== Critérios de enquadramento — Anexo I, Decreto n.º 50/2022 (editar só aqui) =====
+   d = pontuação ponderada (D = A*B) */
+const CARREIRAS = [
+  {pt:"Auxiliares, Agentes e Operário", en:"Auxiliaries, Agents & Workers", d:14.70},
+  {pt:"Assistente Técnico", en:"Technical Assistant", d:17.70},
+  {pt:"Técnico", en:"Technician", d:23.70},
+  {pt:"Técnico Profissional", en:"Professional Technician", d:29.70},
+  {pt:"Técnico Especializado", en:"Specialised Technician", d:32.70},
+  {pt:"Técnico Superior N2", en:"Senior Technician N2", d:38.70},
+  {pt:"Técnico Superior N1", en:"Senior Technician N1", d:47.70},
+  {pt:"Especialista", en:"Specialist", d:59.70}
+];
+const TEMPO_CARREIRA = [
+  {min:0,max:5,d:7.39},{min:6,max:10,d:8.41},{min:11,max:15,d:9.43},
+  {min:16,max:20,d:10.44},{min:21,max:25,d:11.46},{min:26,max:30,d:12.48},{min:31,d:13.50}
+];
+const TEMPO_SERVICO = [
+  {min:0,max:5,d:5.91},{min:6,max:10,d:6.73},{min:11,max:15,d:7.54},
+  {min:16,max:20,d:8.36},{min:21,max:25,d:9.17},{min:26,max:30,d:9.99},{min:31,d:10.80}
+];
+const BASE=28; /* somatório do nível 1; cada nível abrange 3 pontos */
+
+/* ===== Tabela Salarial Única — vencimento de referência por nível =====
+   Valores em vigor consolidados pelo MEF (editar só aqui) */
+const TABELA_TSU = [
+  8758, 9758, 10758, 11758, 12758, 13758, 14758, 16258, 17758, 19558,
+  21558, 24058, 27058, 31058, 36558, 43558, 52558, 64558, 80058, 102058, 131758
+]; /* índice 0 = nível 1 ... índice 20 = nível 21 */
+
+const I18N = {
+  pt:{
+    brand:"Calculadora&nbsp;IRPS", navHome:"Calculadora", navMin:"Salário Mínimo", navTsu:"TSU", navInss:"INSS",
+    login:"Entrar", signup:"Criar conta", logout:"Sair",
+    eyebrow:"Moçambique · Função Pública",
+    h1:"Tabela Salarial Única e o seu <em>enquadramento</em>",
+    lede:"Entenda a TSU e estime a sua pontuação de enquadramento a partir da carreira e do tempo de serviço, segundo os critérios oficiais.",
+    calcTitle:"Calculadora de enquadramento",
+    lblCar:"Carreira profissional",
+    lblTcar:"Tempo efectivo na carreira",
+    lblTserv:"Tempo de serviço na Administração Pública",
+    resTitle:"Resultado estimado", resLbl:"Vencimento de referência estimado",
+    rCar:"Carreira (55%)", rTcar:"Tempo na carreira (25%)", rTserv:"Tempo de serviço (20%)",
+    rTotal:"Pontuação ponderada",
+    warn:"Estimativa educativa. O enquadramento oficial é gerado pela plataforma e-SNGRH e validado pelo seu sector de Recursos Humanos.",
+    kWhat:"O essencial", hWhat:"O que é a Tabela Salarial Única?",
+    pWhat1:"A TSU é o instrumento que organiza, numa só estrutura, os níveis de remuneração de todos os funcionários e agentes do Estado da administração directa e indirecta. Foi criada pela Lei n.º 5/2022 para corrigir desequilíbrios salariais e substituir dezenas de tabelas e suplementos por um sistema único.",
+    s1:"níveis salariais", s2:"escalões de progressão por nível",
+    s3:"salário mínimo da Função Pública", s4:"topo da tabela (nível 21)",
+    kCrit:"Como funciona", hCrit:"Os critérios de enquadramento",
+    pCrit:"Para os funcionários e agentes do Estado, o enquadramento resulta de três critérios, cada um com um peso. A soma das pontuações ponderadas é depois comparada com a tabela de somatórios para se obter o nível. Estes são os pesos e pontos definidos no Anexo I do Decreto n.º 50/2022.",
+    cCrit:"Critério", cWeight:"Peso", cMax:"Pontuação ponderada máxima",
+    ct1:"Carreira profissional", ct2:"Tempo efectivo na carreira",
+    ct3:"Tempo de serviço na Administração Pública", ct4:"Total possível",
+    disc:"Esta calculadora estima a pontuação e o nível com base nos critérios do Anexo I. Não é um documento oficial. O enquadramento real de cada funcionário é gerado pela plataforma e-SNGRH e deve ser validado junto do sector de Recursos Humanos, conforme o Decreto n.º 50/2022. Em caso de divergência, a reclamação segue para a Comissão Interministerial.",
+    kTable:"Tabela base", hTable:"Os 21 níveis da TSU e os vencimentos",
+    pTable:"Vencimento de referência de cada nível da Tabela Salarial Única, segundo os valores em vigor consolidados pelo Ministério da Economia e Finanças. A linha destacada corresponde ao nível estimado na calculadora acima.",
+    cLevel:"Nível salarial", cSalary:"Vencimento de referência",
+    discT:"Valores de referência da tabela base, informativos. Não incluem suplementos nem o subsídio de ajustamento da TSU, atribuído individualmente para garantir que nenhum funcionário receba menos do que auferia antes da reforma. Confirme sempre o valor na sua folha de salário.",
+    kFaq:"Perguntas frequentes", hFaq:"Dúvidas sobre a TSU",
+    footTag:"Estimativa gratuita de IRPS, INSS e salário líquido em Moçambique.",
+    foot1:"© 2026 Double B Technologies · Ferramenta informativa não oficial",
+    foot2:"Feito para Moçambique",
+    lvl:n=>"Nível "+n, nivelTxt:n=>"Nível estimado "+n+" na TSU",
+    yrs:(a,b)=>b?a+" a "+b+" anos":a+" anos ou mais",
+    faq:[
+      ["A quem se aplica a TSU?","Aplica-se a todos os funcionários e agentes do Estado da administração directa e indirecta — ministérios, institutos, fundos públicos e órgãos de soberania. As Forças de Defesa e Segurança têm uma tabela própria, a TSFDS."],
+      ["O enquadramento pode baixar o meu salário?","Não. A lei prevê o princípio da irredutibilidade: o salário bruto não diminui com o enquadramento. Quem recebia acima da média mantém a remuneração."],
+      ["Como confirmo o meu nível oficial?","O seu nível é gerado pela plataforma e-SNGRH e comunicado pelo sector de Recursos Humanos. Deve compará-lo com as tabelas dos critérios; havendo divergência, apresenta reclamação à área de Recursos Humanos."]
+    ]
+  },
+  en:{
+    brand:"IRPS&nbsp;Calculator", navHome:"Calculator", navMin:"Minimum Wage", navTsu:"TSU", navInss:"INSS",
+    login:"Log in", signup:"Sign up", logout:"Log out",
+    eyebrow:"Mozambique · Public Service",
+    h1:"The Single Salary Table and your <em>placement</em>",
+    lede:"Understand the TSU and estimate your placement score from your career and length of service, following the official criteria.",
+    calcTitle:"Placement calculator",
+    lblCar:"Professional career",
+    lblTcar:"Effective time in the career",
+    lblTserv:"Length of service in the Public Administration",
+    resTitle:"Estimated result", resLbl:"Estimated reference salary",
+    rCar:"Career (55%)", rTcar:"Time in career (25%)", rTserv:"Length of service (20%)",
+    rTotal:"Weighted score",
+    warn:"Educational estimate. The official placement is generated by the e-SNGRH platform and validated by your Human Resources sector.",
+    kWhat:"The essentials", hWhat:"What is the Single Salary Table?",
+    pWhat1:"The TSU is the instrument that organises, in a single structure, the pay levels of all State employees and agents in the direct and indirect administration. It was created by Law 5/2022 to correct pay imbalances and replace dozens of tables and supplements with one unified system.",
+    s1:"salary levels", s2:"progression steps per level",
+    s3:"public service minimum wage", s4:"top of the table (level 21)",
+    kCrit:"How it works", hCrit:"The placement criteria",
+    pCrit:"For State employees and agents, placement results from three criteria, each with a weight. The sum of the weighted scores is then matched against the totals table to obtain the level. These are the weights and points set in Annex I of Decree 50/2022.",
+    cCrit:"Criterion", cWeight:"Weight", cMax:"Maximum weighted score",
+    ct1:"Professional career", ct2:"Effective time in the career",
+    ct3:"Length of service in the Public Administration", ct4:"Total possible",
+    disc:"This calculator estimates the score and level based on the Annex I criteria. It is not an official document. Each employee's actual placement is generated by the e-SNGRH platform and must be validated with the Human Resources sector under Decree 50/2022. In case of disagreement, the complaint goes to the Inter-ministerial Commission.",
+    kTable:"Base table", hTable:"The 21 TSU levels and their salaries",
+    pTable:"Reference salary for each level of the Single Salary Table, based on the values in force as consolidated by the Ministry of Economy and Finance. The highlighted row matches the level estimated in the calculator above.",
+    cLevel:"Salary level", cSalary:"Reference salary",
+    discT:"Indicative base-table reference values. They do not include supplements or the TSU adjustment subsidy, granted individually so that no employee earns less than before the reform. Always confirm the figure on your payslip.",
+    kFaq:"Frequently asked questions", hFaq:"Questions about the TSU",
+    footTag:"Free estimate of IRPS, INSS and net salary in Mozambique.",
+    foot1:"© 2026 Double B Technologies · Unofficial informational tool",
+    foot2:"Made for Mozambique",
+    lvl:n=>"Level "+n, nivelTxt:n=>"Estimated level "+n+" on the TSU",
+    yrs:(a,b)=>b?a+" to "+b+" years":a+" years or more",
+    faq:[
+      ["Who does the TSU apply to?","It applies to all State employees and agents in the direct and indirect administration — ministries, institutes, public funds and sovereign bodies. The Defence and Security Forces have their own table, the TSFDS."],
+      ["Can placement lower my salary?","No. The law sets the principle of non-reduction: gross salary does not fall through placement. Those earning above average keep their pay."],
+      ["How do I confirm my official level?","Your level is generated by the e-SNGRH platform and communicated by the Human Resources sector. You should compare it with the criteria tables; if there is a discrepancy, file a complaint with Human Resources."]
+    ]
+  }
+};
+
+let lang='pt';
+const fmt2=n=>n.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+const fmtInt=n=>Math.round(n).toLocaleString('pt-PT').replace(/\u00A0/g,' ');
+
+function buildTsuTable(){
+  const tb=document.querySelector('#tsuTable tbody'); tb.innerHTML='';
+  for(let i=20;i>=0;i--){
+    const tr=document.createElement('tr');
+    tr.dataset.level=i+1;
+    tr.innerHTML='<td>'+(lang==='pt'?'Nível ':'Level ')+(i+1)+'</td>'+
+                 '<td>'+fmtInt(TABELA_TSU[i])+' MT</td>';
+    tb.appendChild(tr);
+  }
+}
+function buildChart(){
+  const max=TABELA_TSU[20], W=720, H=300, padL=46, padB=26, padT=10;
+  const bw=(W-padL)/21;
+  let bars='';
+  for(let i=0;i<21;i++){
+    const h=(TABELA_TSU[i]/max)*(H-padB-padT);
+    const x=padL+i*bw+bw*0.16, y=H-padB-h, w=bw*0.68;
+    bars+='<rect class="bar" data-level="'+(i+1)+'" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+
+          '" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2"></rect>';
+    if(i%4===0||i===20)
+      bars+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-padB+15)+'" class="cx">'+(i+1)+'</text>';
+  }
+  let grid='';
+  [0,.25,.5,.75,1].forEach(f=>{
+    const y=padT+(1-f)*(H-padB-padT);
+    grid+='<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+W+'" y2="'+y.toFixed(1)+'" class="gl"></line>';
+    grid+='<text x="'+(padL-7)+'" y="'+(y+4).toFixed(1)+'" class="cy">'+Math.round(max*f/1000)+'k</text>';
+  });
+  document.getElementById('chart').innerHTML=
+    '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">'+grid+bars+'</svg>';
+}
+function buildSelects(){
+  const t=I18N[lang];
+  const car=document.getElementById('carreira'), tc=document.getElementById('tcar'), ts=document.getElementById('tserv');
+  const kc=car.value, ktc=tc.value, kts=ts.value;
+  car.innerHTML=''; tc.innerHTML=''; ts.innerHTML='';
+  CARREIRAS.forEach((c,i)=>{
+    const o=document.createElement('option'); o.value=i; o.textContent=c[lang]; car.appendChild(o);
+  });
+  TEMPO_CARREIRA.forEach((b,i)=>{
+    const o=document.createElement('option'); o.value=i; o.textContent=t.yrs(b.min,b.max); tc.appendChild(o);
+  });
+  TEMPO_SERVICO.forEach((b,i)=>{
+    const o=document.createElement('option'); o.value=i; o.textContent=t.yrs(b.min,b.max); ts.appendChild(o);
+  });
+  if(kc!=='')car.value=kc; if(ktc!=='')tc.value=ktc; if(kts!=='')ts.value=kts;
+}
+function buildFaq(){
+  const list=document.getElementById('faqList'); list.innerHTML='';
+  I18N[lang].faq.forEach((qa,i)=>{
+    const d=document.createElement('details'); if(i===0)d.open=true;
+    d.innerHTML='<summary>'+qa[0]+'</summary><p>'+qa[1]+'</p>';
+    list.appendChild(d);
+  });
+}
+function render(){
+  const t=I18N[lang];
+  const dC=CARREIRAS[+document.getElementById('carreira').value].d;
+  const dTc=TEMPO_CARREIRA[+document.getElementById('tcar').value].d;
+  const dTs=TEMPO_SERVICO[+document.getElementById('tserv').value].d;
+  const total=dC+dTc+dTs;
+  document.getElementById('pCar').textContent=fmt2(dC);
+  document.getElementById('pTcar').textContent=fmt2(dTc);
+  document.getElementById('pTserv').textContent=fmt2(dTs);
+  document.getElementById('pTotal').textContent=fmt2(total);
+  let nivel=Math.floor((total-BASE)/3)+1;
+  nivel=Math.max(1,Math.min(21,nivel));
+  document.getElementById('salario').textContent=fmtInt(TABELA_TSU[nivel-1]);
+  document.getElementById('nivelTxt').textContent=t.nivelTxt(nivel);
+  document.querySelectorAll('#tsuTable tbody tr').forEach(tr=>
+    tr.classList.toggle('active',+tr.dataset.level===nivel));
+  document.querySelectorAll('#chart .bar').forEach(b=>
+    b.classList.toggle('on',+b.dataset.level===nivel));
+}
+function setLang(l){
+  lang=l;
+  if(window.authSetLang)authSetLang(l);
+  document.documentElement.lang=(l==='pt')?'pt-MZ':'en';
+  document.getElementById('pt').classList.toggle('on',l==='pt');
+  document.getElementById('en').classList.toggle('on',l==='en');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(typeof I18N[l][k]==='string') el.innerHTML=I18N[l][k];
+  });
+  document.title=(l==='pt')
+    ?'TSU Moçambique — Tabela Salarial Única e Calculadora de Enquadramento'
+    :'TSU Mozambique — Single Salary Table and Placement Calculator';
+  buildSelects(); buildFaq(); buildTsuTable(); buildChart(); render();
+}
+
+['carreira','tcar','tserv'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+setLang('pt');
+</script>
+</body>
+</html>

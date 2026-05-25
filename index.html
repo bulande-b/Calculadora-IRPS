@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============ SEO ============ -->
+<title>Calculadora de IRPS Moçambique 2026 — Salário Líquido, INSS e Imposto</title>
+<meta name="description" content="Calcule o seu IRPS, INSS e salário líquido em Moçambique gratuitamente. Insira o salário base e veja o imposto retido na fonte e quanto recebe ao fim do mês.">
+<meta name="keywords" content="IRPS, calculadora IRPS, IRPS Moçambique, calcular IRPS, salário líquido Moçambique, INSS, imposto sobre rendimento, retenção na fonte, IRPS calculator Mozambique, net salary Mozambique">
+<meta name="author" content="Calculadora IRPS">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://exemplo.co.mz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de IRPS Moçambique — Salário Líquido e Imposto">
+<meta property="og:description" content="Ferramenta gratuita para calcular o IRPS, INSS e o salário líquido em Moçambique.">
+<meta property="og:locale" content="pt_MZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de IRPS Moçambique","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":["pt-MZ","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"MZN"},"description":"Calcula o IRPS, INSS e salário líquido em Moçambique a partir do salário base."}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- ===== Firebase SDK (compat) — se a rede bloquear, o site funciona na mesma ===== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+
+<style>
+  :root{
+    --ink:#0c1f17;--pine:#11362a;--moss:#2f6b4c;
+    --paper:#f6f1e4;--paper-2:#efe7d4;--gold:#d59f33;--clay:#bb4a25;
+    --line:rgba(12,31,23,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Spline Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* header */
+  header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:40}
+  .nav{display:flex;align-items:center;gap:12px;padding:13px 26px;max-width:1080px;margin:0 auto;position:relative}
+  .logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.15rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);flex-shrink:0}
+  .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(213,159,51,.22)}
+  .navtog{display:none}
+  .nav-menu{display:flex;gap:3px;margin-left:8px}
+  .nav-menu a{font-size:.89rem;text-decoration:none;color:var(--ink);opacity:.7;padding:7px 13px;border-radius:99px;transition:.13s;white-space:nowrap}
+  .nav-menu a:hover{opacity:1;background:rgba(12,31,23,.06)}
+  .nav-menu a.active{opacity:1;color:#fff;background:var(--moss);font-weight:600}
+  .nav-right{display:flex;align-items:center;gap:9px;margin-left:auto}
+  .lang{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 3px 3px 9px}
+  .lang .globe{font-size:.85rem;opacity:.6}
+  .lang button{border:none;background:transparent;cursor:pointer;font-family:'Spline Sans';font-size:.76rem;font-weight:600;letter-spacing:.04em;color:var(--ink);padding:5px 8px;border-radius:99px;opacity:.45;transition:.15s}
+  .lang button.on{background:var(--moss);color:#fff;opacity:1}
+  .btn-login{font-family:'Spline Sans';font-size:.85rem;font-weight:600;cursor:pointer;background:transparent;color:var(--ink);border:1.5px solid rgba(12,31,23,.3);padding:7px 14px 7px 11px;border-radius:99px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn-login:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn-login svg{display:block}
+  .userbox{display:none;align-items:center;gap:8px}
+  .avatar{width:30px;height:30px;border-radius:50%;background:var(--moss);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;font-family:'Bricolage Grotesque'}
+  .userbox .uname{font-size:.83rem;font-weight:500;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn-logout{border:1px solid var(--line);background:#fff;color:var(--ink);font-family:'Spline Sans';font-size:.78rem;cursor:pointer;padding:6px 11px;border-radius:99px}
+  .btn-logout:hover{border-color:var(--clay);color:var(--clay)}
+  .burger{display:none;flex-direction:column;gap:4px;width:38px;height:34px;border:1px solid var(--line);border-radius:9px;cursor:pointer;align-items:center;justify-content:center;background:#fff;flex-shrink:0}
+  .burger span{width:17px;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+  .navtog:checked~.nav-right .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .navtog:checked~.nav-right .burger span:nth-child(2){opacity:0}
+  .navtog:checked~.nav-right .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  @media(max-width:880px){
+    .nav{flex-wrap:wrap;gap:10px}
+    .nav-menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;margin:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 18px 16px;display:none;box-shadow:0 20px 30px -24px rgba(0,0,0,.5);z-index:45}
+    .navtog:checked~.nav-menu{display:flex}
+    .nav-menu a{padding:11px 12px;border-radius:9px;font-size:.95rem}
+    .burger{display:flex}
+    .btn-login .lbl{display:none}
+    .btn-login{padding:7px 9px}
+    .userbox .uname{max-width:74px}
+  }
+  .hero{background:var(--pine);color:var(--paper);position:relative;overflow:hidden;padding:62px 0 130px}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 360px at 82% -6%,rgba(213,159,51,.26),transparent 60%);pointer-events:none}
+  .hero .wrap{position:relative}
+  .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px}
+  .hero h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(2.2rem,5.6vw,3.7rem);line-height:1.04;letter-spacing:-.03em;max-width:18ch}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lede{margin-top:18px;max-width:50ch;opacity:.82;font-size:1.05rem}
+
+  /* calculator */
+  .calc{margin-top:-78px;position:relative;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -28px rgba(12,31,23,.55);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .calc-in{padding:34px 32px}
+  .calc-out{background:linear-gradient(155deg,#1f5039 0%,#11362a 52%,#0c1f17 100%);color:var(--paper);padding:34px 32px;position:relative;overflow:hidden}
+  .calc-out::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 210px at 90% 4%,rgba(213,159,51,.22),transparent 64%);pointer-events:none}
+  .calc-out>*{position:relative;z-index:1}
+  .panel-title{font-family:'Bricolage Grotesque';font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-bottom:22px}
+  .calc-out .panel-title{opacity:.5}
+  .field{margin-bottom:19px}
+  .field label{display:block;font-size:.9rem;font-weight:500;margin-bottom:7px}
+  .field .hint{font-size:.78rem;opacity:.55;font-weight:400}
+  .input-mt{position:relative}
+  .input-mt input{width:100%;font-family:'Spline Sans';font-size:1.04rem;padding:13px 52px 13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+  .input-mt input:focus{outline:none;border-color:var(--moss);box-shadow:0 0 0 3px rgba(47,107,76,.16)}
+  .input-mt .suffix{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:.82rem;opacity:.45;font-weight:600;pointer-events:none}
+  .deps{display:flex;gap:7px;flex-wrap:wrap}
+  .deps button{flex:1;min-width:46px;padding:11px 0;border:1px solid var(--line);background:#fff;border-radius:10px;font-family:'Spline Sans';font-size:.95rem;cursor:pointer;color:var(--ink);transition:.13s}
+  .deps button:hover{border-color:var(--moss)}
+  .deps button.on{background:var(--moss);color:#fff;border-color:var(--moss);font-weight:600}
+  .net{margin-bottom:6px}
+  .net .lbl{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+  .net .amt{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(2.1rem,6vw,2.9rem);letter-spacing:-.025em;line-height:1.1;color:var(--gold)}
+  .net .amt small{font-size:1rem;opacity:.6;font-weight:600;letter-spacing:0}
+  .net .sub{font-size:.83rem;opacity:.55;margin-top:2px}
+  .ledger{margin-top:24px;border-top:1px solid rgba(246,241,228,.14);padding-top:6px}
+  .row{display:flex;justify-content:space-between;padding:9px 0;font-size:.94rem;border-bottom:1px solid rgba(246,241,228,.08)}
+  .row .k{opacity:.78}
+  .row .v{font-variant-numeric:tabular-nums;font-weight:500}
+  .row.minus .v{color:#e8a07e}
+  .row.total{margin-top:6px;padding-top:13px;border-top:1px solid rgba(246,241,228,.2);border-bottom:none;font-weight:600}
+  .row.total .v{color:var(--gold);font-family:'Bricolage Grotesque';font-size:1.05rem}
+  .badge{display:inline-flex;align-items:center;gap:7px;margin-top:18px;font-size:.8rem;background:rgba(213,159,51,.14);color:var(--gold);padding:7px 12px;border-radius:99px}
+
+  section.block{padding:72px 0}
+  .kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);font-weight:600;margin-bottom:12px}
+  h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(1.6rem,3.6vw,2.3rem);letter-spacing:-.025em;line-height:1.12;margin-bottom:14px}
+  .block p.intro{max-width:62ch;opacity:.78;margin-bottom:34px}
+  .brackets{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .brackets th{background:var(--pine);color:var(--paper);text-align:left;padding:13px 15px;font-weight:500;font-size:.82rem;letter-spacing:.04em}
+  .brackets td{padding:11px 15px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .brackets tr.active td{background:rgba(213,159,51,.16);font-weight:600}
+  .brackets tr:nth-child(even):not(.active) td{background:var(--paper-2)}
+  .faq{border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  summary{padding:18px 2px;cursor:pointer;font-weight:600;font-size:1.03rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:'Bricolage Grotesque';font-size:1.4rem;color:var(--moss)}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 2px 20px;opacity:.78;max-width:64ch}
+  .disclaimer{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-size:.88rem;opacity:.82;margin-top:30px;display:flex;gap:13px}
+  .disclaimer .mark{font-size:1.2rem;flex-shrink:0}
+  /* discovery cards + cta */
+  .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .tool-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;text-decoration:none;color:var(--ink);display:block;transition:.16s}
+  .tool-card:hover{border-color:var(--moss);transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(12,31,23,.5)}
+  .tool-card .ic{width:42px;height:42px;border-radius:11px;background:rgba(47,107,76,.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--moss)}
+  .tool-card h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.12rem;letter-spacing:-.02em;margin-bottom:6px}
+  .tool-card p{font-size:.9rem;opacity:.72;margin-bottom:12px;line-height:1.5}
+  .tool-card .go{font-size:.86rem;font-weight:600;color:var(--moss)}
+  .cta{margin-top:18px;background:var(--pine);color:var(--paper);border-radius:16px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 88% 120%,rgba(213,159,51,.3),transparent 60%)}
+  .cta .ct-txt{position:relative}
+  .cta .ct-txt h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:4px}
+  .cta .ct-txt p{font-size:.92rem;opacity:.82;max-width:48ch}
+  .cta-btn{position:relative;flex-shrink:0;font-family:'Spline Sans';font-weight:600;font-size:.95rem;cursor:pointer;background:var(--gold);color:var(--ink);border:none;padding:13px 24px;border-radius:11px;transition:.15s}
+  .cta-btn:hover{background:#e6ad3c}
+  footer{background:var(--ink);color:var(--paper);padding:48px 0 30px;font-size:.86rem}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:28px}
+  .foot-grid .logo{font-size:1.1rem}
+  .foot-tag{font-size:.86rem;opacity:.5;max-width:34ch;margin-top:11px;line-height:1.55}
+  .foot-links{display:flex;gap:24px;align-items:flex-start;padding-top:5px}
+  .foot-links a{color:var(--paper);text-decoration:none;opacity:.6;font-size:.9rem}
+  .foot-links a:hover{opacity:1;color:var(--gold)}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(246,241,228,.12);padding-top:22px;font-size:.79rem;opacity:.42}
+  .fade{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .fade.d1{animation-delay:.08s}.fade.d2{animation-delay:.16s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* ===== auth modal ===== */
+  .overlay{
+    position:fixed;inset:0;background:rgba(12,31,23,.58);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;z-index:50;padding:20px;
+  }
+  .overlay.show{display:flex}
+  .modal{
+    background:var(--paper);border-radius:20px;width:100%;max-width:392px;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.6);overflow:hidden;
+    animation:pop .25s cubic-bezier(.2,.7,.2,1);
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px 0}
+  .modal-head .x{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--ink);opacity:.4;line-height:1}
+  .modal-head .x:hover{opacity:1}
+  .modal-body{padding:8px 24px 26px}
+  .auth-tabs{display:flex;gap:4px;background:var(--paper-2);border-radius:11px;padding:4px;margin-bottom:20px}
+  .auth-tabs button{flex:1;border:none;background:none;cursor:pointer;font-family:'Spline Sans';font-weight:600;font-size:.9rem;padding:9px 0;border-radius:8px;color:var(--ink);opacity:.55}
+  .auth-tabs button.on{background:#fff;opacity:1;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .modal h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:4px}
+  .modal .msub{font-size:.88rem;opacity:.6;margin-bottom:18px}
+  .auth-field{margin-bottom:13px}
+  .auth-field label{display:block;font-size:.82rem;font-weight:500;margin-bottom:5px}
+  .auth-field input{width:100%;font-family:'Spline Sans';font-size:.98rem;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .auth-field input:focus{outline:none;border-color:var(--moss);box-shadow:0 0 0 3px rgba(47,107,76,.15)}
+  .btn-primary{
+    width:100%;font-family:'Spline Sans';font-weight:600;font-size:.96rem;cursor:pointer;
+    background:var(--moss);color:#fff;border:none;padding:13px;border-radius:11px;margin-top:5px;transition:.15s;
+  }
+  .btn-primary:hover{background:var(--pine)}
+  .btn-primary:disabled{opacity:.55;cursor:default}
+  .divider{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:.8rem;opacity:.5}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+  .btn-google{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+    font-family:'Spline Sans';font-weight:600;font-size:.94rem;cursor:pointer;
+    background:#fff;color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:11px;transition:.15s;
+  }
+  .btn-google:hover{border-color:var(--moss);background:#fbfaf5}
+  .auth-msg{font-size:.84rem;margin-top:13px;padding:10px 12px;border-radius:9px;display:none}
+  .auth-msg.err{display:block;background:rgba(187,74,37,.1);color:var(--clay)}
+  .auth-msg.ok{display:block;background:rgba(47,107,76,.12);color:var(--moss)}
+
+  @media(max-width:760px){
+    .calc{grid-template-columns:1fr;margin-top:-64px}
+    .nav-links{display:none}
+    .userbox .uname{max-width:90px}
+    .hero{padding:48px 0 116px}
+    .foot-grid{flex-direction:column;gap:22px}
+    .foot-bottom{flex-direction:column;gap:6px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="index.html" class="logo"><span class="dot"></span><span data-i18n="brand">Calculadora&nbsp;IRPS</span></a>
+    <input type="checkbox" id="navtog" class="navtog">
+    <div class="nav-menu">
+      <a href="index.html" class="active" data-i18n="navHome">Calculadora</a>
+      <a href="salario-minimo.html" data-i18n="navMin">Salário Mínimo</a>
+      <a href="tsu.html" data-i18n="navTsu">TSU</a>
+      <a href="inss.html" data-i18n="navInss">INSS</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang">
+        <span class="globe">🌐</span>
+        <button id="pt" class="on" onclick="setLang('pt')">PT</button>
+        <button id="en" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="openAuth('login')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>
+        <span class="lbl" data-i18n="login">Entrar</span>
+      </button>
+      <div class="userbox" id="userBox">
+        <div class="avatar" id="avatar">?</div>
+        <span class="uname" id="uname"></span>
+        <button class="btn-logout" id="logoutBtn" data-i18n="logout">Sair</button>
+      </div>
+      <label for="navtog" class="burger" aria-label="Menu"><span></span><span></span><span></span></label>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow fade" data-i18n="eyebrow">Moçambique · Atualizado 2026</div>
+    <h1 class="fade d1" data-i18n="h1">Quanto recebe <em>realmente</em> ao fim do mês?</h1>
+    <p class="lede fade d2" data-i18n="lede">Insira o seu salário base e descubra, em segundos, o IRPS retido, o desconto do INSS e o seu salário líquido. Grátis, sem registo.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="calc fade d2">
+    <div class="calc-in">
+      <div class="panel-title" data-i18n="yourData">Os seus dados</div>
+      <div class="field">
+        <label for="base" data-i18n="lblBase">Salário base mensal</label>
+        <div class="input-mt"><input id="base" type="text" inputmode="numeric" value="45 000" autocomplete="off"><span class="suffix">MT</span></div>
+      </div>
+      <div class="field">
+        <label for="extra" data-i18n="lblExtra">Bónus, subsídios e outras retribuições <span class="hint">(opcional)</span></label>
+        <div class="input-mt"><input id="extra" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="suffix">MT</span></div>
+      </div>
+      <div class="field">
+        <label data-i18n="lblDeps">Número de dependentes</label>
+        <div class="deps" id="deps">
+          <button data-d="0" class="on">0</button>
+          <button data-d="1">1</button>
+          <button data-d="2">2</button>
+          <button data-d="3">3</button>
+          <button data-d="4">4+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="outros" data-i18n="lblOutros">Outros descontos <span class="hint">(opcional)</span></label>
+        <div class="input-mt"><input id="outros" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="suffix">MT</span></div>
+      </div>
+    </div>
+    <div class="calc-out">
+      <div class="panel-title" data-i18n="yourResult">O seu resultado</div>
+      <div class="net">
+        <div class="lbl" data-i18n="netLabel">Salário líquido</div>
+        <div class="amt"><span id="net">0</span> <small data-i18n="perMonth">MT / mês</small></div>
+        <div class="sub" id="annual">—</div>
+      </div>
+      <div class="ledger">
+        <div class="row"><span class="k" data-i18n="rGross">Total ilíquido</span><span class="v" id="gross">0</span></div>
+        <div class="row minus"><span class="k" data-i18n="rInss">INSS (3%)</span><span class="v" id="inss">0</span></div>
+        <div class="row minus"><span class="k" data-i18n="rIrps">IRPS (retido na fonte)</span><span class="v" id="irps">0</span></div>
+        <div class="row minus"><span class="k" data-i18n="rOutros">Outros descontos</span><span class="v" id="oth">0</span></div>
+        <div class="row total"><span class="k" data-i18n="rNet">Líquido a receber</span><span class="v" id="net2">0</span></div>
+      </div>
+      <div class="badge"><span id="rateTxt">—</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="ferramentas">
+  <div class="wrap">
+    <div class="kicker" data-i18n="toolsKicker">Mais ferramentas</div>
+    <h2 data-i18n="toolsTitle">Explore o resto da plataforma</h2>
+    <p class="intro" data-i18n="toolsLead">A calculadora de IRPS é só o início. Estas páginas ajudam-no a perceber melhor o seu salário e os seus direitos em Moçambique.</p>
+    <div class="tools-grid">
+      <a class="tool-card" href="salario-minimo.html">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>
+          </svg>
+        </div>
+        <h3 data-i18n="card1Title">Salário Mínimo</h3>
+        <p data-i18n="card1Desc">O salário mínimo legal de cada sector e um verificador da sua remuneração.</p>
+        <span class="go" data-i18n="cardGo">Abrir →</span>
+      </a>
+      <a class="tool-card" href="tsu.html">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3 data-i18n="card2Title">TSU — Função Pública</h3>
+        <p data-i18n="card2Desc">A Tabela Salarial Única e a calculadora do seu nível e vencimento de enquadramento.</p>
+        <span class="go" data-i18n="cardGo">Abrir →</span>
+      </a>
+      <a class="tool-card" href="inss.html">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <h3 data-i18n="card3Title">INSS</h3>
+        <p data-i18n="card3Desc">Como funciona o desconto de 3% para a Segurança Social e o que ele lhe garante.</p>
+        <span class="go" data-i18n="cardGo">Abrir →</span>
+      </a>
+    </div>
+    <div class="cta">
+      <div class="ct-txt">
+        <h3 data-i18n="ctaTitle">Crie uma conta gratuita</h3>
+        <p data-i18n="ctaText">Inicie sessão para guardar os seus cálculos e aceder às novas funcionalidades da plataforma à medida que forem chegando.</p>
+      </div>
+      <button class="cta-btn" onclick="openAuth('signup')" data-i18n="ctaBtn">Criar conta</button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="como">
+  <div class="wrap">
+    <div class="kicker" data-i18n="kHow">Transparência</div>
+    <h2 data-i18n="hHow">Como o IRPS é calculado</h2>
+    <p class="intro" data-i18n="pHow">O IRPS é apurado por escalões. Sobre o seu rendimento aplica-se uma parcela fixa do escalão correspondente, mais uma taxa marginal sobre o valor que excede o limite desse escalão. No fim, deduz-se um abatimento por cada dependente. A linha destacada mostra o escalão em que o seu salário se encontra.</p>
+    <table class="brackets" id="brkTable">
+      <thead><tr>
+        <th data-i18n="thIncome">Rendimento mensal (MT)</th>
+        <th data-i18n="thFixed">Parcela fixa</th>
+        <th data-i18n="thRate">Taxa marginal</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="disclaimer">
+      <span class="mark">⚠️</span>
+      <span data-i18n="disc">Esta ferramenta fornece uma <strong>estimativa</strong> com base na tabela de retenção na fonte do IRPS. Não substitui o aconselhamento da Autoridade Tributária (AT) nem da sua entidade empregadora. Confirme sempre os valores na sua folha de salário oficial e verifique a tabela em vigor para o ano corrente.</span>
+    </div>
+  </div>
+</section>
+
+<section class="block faq" id="faq">
+  <div class="wrap">
+    <div class="kicker" data-i18n="kFaq">Perguntas frequentes</div>
+    <h2 data-i18n="hFaq">Tudo o que precisa de saber</h2>
+    <div style="margin-top:24px" id="faqList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="logo"><span class="dot"></span><span data-i18n="brand">Calculadora&nbsp;IRPS</span></div>
+      <p class="foot-tag" data-i18n="footTag">Estimativa gratuita de IRPS, INSS e salário líquido em Moçambique.</p>
+    </div>
+    <nav class="foot-links">
+      <a href="salario-minimo.html" data-i18n="nav1">Salário Mínimo</a>
+      <a href="tsu.html" data-i18n="nav2">TSU</a>
+      <a href="inss.html" data-i18n="nav3">INSS</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span data-i18n="foot1">© 2026 Calculadora IRPS · Ferramenta informativa não oficial</span>
+    <span data-i18n="foot2">Feito para Moçambique</span>
+  </div>
+</footer>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <span></span>
+      <button class="x" onclick="closeAuth()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="on" onclick="switchTab('login')" data-i18n="login">Entrar</button>
+        <button id="tabSignup" onclick="switchTab('signup')" data-i18n="signup">Criar conta</button>
+      </div>
+      <h3 id="authTitle">Entrar na sua conta</h3>
+      <p class="msub" id="authSub">Aceda para guardar os seus cálculos.</p>
+
+      <div class="auth-field">
+        <label for="authEmail" data-i18n="emailLabel">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="nome@exemplo.com">
+      </div>
+      <div class="auth-field">
+        <label for="authPass" data-i18n="passLabel">Palavra-passe</label>
+        <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" id="authSubmit" onclick="submitAuth()">Entrar</button>
+
+      <div class="divider"><span data-i18n="orDivider">ou</span></div>
+
+      <button class="btn-google" onclick="googleAuth()">
+        <svg width="18" height="18" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.6 2.4 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.9 6.1C12.3 13.2 17.6 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.1 5.3-4.6 7l7.1 5.5c4.2-3.9 6.6-9.6 6.6-17z"/>
+          <path fill="#FBBC05" d="M10.4 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.5 10.7l7.9-6.1z"/>
+          <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.1-5.5c-2 1.3-4.6 2.1-8.8 2.1-6.4 0-11.7-3.7-13.6-9.9l-7.9 6.1C6.4 42.6 14.6 48 24 48z"/>
+        </svg>
+        <span data-i18n="google">Continuar com Google</span>
+      </button>
+
+      <div class="auth-msg" id="authMsg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   1)  CONFIGURAÇÃO DO FIREBASE  —  COLAR AS SUAS CHAVES AQUI
+   ------------------------------------------------------------
+   Como obter (gratuito, ~5 min):
+   a) Vá a https://console.firebase.google.com e crie um projeto.
+   b) No projeto: Authentication > Sign-in method > ative
+      "Email/Password" e "Google".
+   c) Configurações do projeto (⚙) > "Os seus apps" > Web (</>)
+      > registe a app e COPIE o objeto firebaseConfig para baixo.
+   d) Em Authentication > Settings > Authorized domains,
+      adicione o domínio onde o site vai ser publicado.
+   Enquanto não colar as chaves, o login mostra um aviso e a
+   calculadora continua a funcionar normalmente.
+   ============================================================ */
+const firebaseConfig = {
+  apiKey:            "AIzaSyB5PES16nXhcpjeW2DPe-f34AXooZXOHFs",
+  authDomain:        "irps-calculator.firebaseapp.com",
+  projectId:         "irps-calculator",
+  storageBucket:     "irps-calculator.firebasestorage.app",
+  messagingSenderId: "576208762259",
+  appId:             "1:576208762259:web:00ca580cc67212eb912466",
+  measurementId:     "G-664S36J27P"
+};
+
+/* ===== Tabela de retenção na fonte do IRPS (editar só aqui) ===== */
+const ESCALOES = [
+  { limite:0,limite0:true,fixa:0,taxa:0.00 },
+  { limite:20250,fixa:0,    taxa:0.10 },
+  { limite:20750,fixa:50,   taxa:0.10 },
+  { limite:21000,fixa:75,   taxa:0.10 },
+  { limite:21250,fixa:100,  taxa:0.10 },
+  { limite:21750,fixa:150,  taxa:0.10 },
+  { limite:22250,fixa:200,  taxa:0.15 },
+  { limite:32750,fixa:1775, taxa:0.20 },
+  { limite:60750,fixa:7375, taxa:0.25 },
+  { limite:144750,fixa:28375,taxa:0.32 }
+];
+const ABATIMENTO=[0,50,75,100,150];
+const INSS_TAXA=0.03;
+
+/* ===== Traduções ===== */
+const I18N = {
+  pt:{
+    brand:"Calculadora&nbsp;IRPS", navHome:"Calculadora", navMin:"Salário Mínimo", navTsu:"TSU", navInss:"INSS",
+    eyebrow:"Moçambique · Atualizado 2026",
+    h1:"Quanto recebe <em>realmente</em> ao fim do mês?",
+    lede:"Insira o seu salário base e descubra, em segundos, o IRPS retido, o desconto do INSS e o seu salário líquido. Grátis, sem registo.",
+    yourData:"Os seus dados", lblBase:"Salário base mensal",
+    lblExtra:'Bónus, subsídios e outras retribuições <span class="hint">(opcional)</span>',
+    lblDeps:"Número de dependentes",
+    lblOutros:'Outros descontos <span class="hint">(opcional)</span>',
+    yourResult:"O seu resultado", netLabel:"Salário líquido", perMonth:"MT / mês",
+    rGross:"Total ilíquido", rInss:"INSS (3%)", rIrps:"IRPS (retido na fonte)",
+    rOutros:"Outros descontos", rNet:"Líquido a receber",
+    annual:n=>n+" MT por ano (×12)", rate:p=>"Taxa efetiva de IRPS: "+p+"%",
+    kHow:"Transparência", hHow:"Como o IRPS é calculado",
+    pHow:"O IRPS é apurado por escalões. Sobre o seu rendimento aplica-se uma parcela fixa do escalão correspondente, mais uma taxa marginal sobre o valor que excede o limite desse escalão. No fim, deduz-se um abatimento por cada dependente. A linha destacada mostra o escalão em que o seu salário se encontra.",
+    thIncome:"Rendimento mensal (MT)", thFixed:"Parcela fixa", thRate:"Taxa marginal",
+    disc:'Esta ferramenta fornece uma <strong>estimativa</strong> com base na tabela de retenção na fonte do IRPS. Não substitui o aconselhamento da Autoridade Tributária (AT) nem da sua entidade empregadora. Confirme sempre os valores na sua folha de salário oficial e verifique a tabela em vigor para o ano corrente.',
+    kFaq:"Perguntas frequentes", hFaq:"Tudo o que precisa de saber",
+    toolsKicker:"Mais ferramentas", toolsTitle:"Explore o resto da plataforma",
+    toolsLead:"A calculadora de IRPS é só o início. Estas páginas ajudam-no a perceber melhor o seu salário e os seus direitos em Moçambique.",
+    card1Title:"Salário Mínimo", card1Desc:"O salário mínimo legal de cada sector e um verificador da sua remuneração.",
+    card2Title:"TSU — Função Pública", card2Desc:"A Tabela Salarial Única e a calculadora do seu nível e vencimento de enquadramento.",
+    card3Title:"INSS", card3Desc:"Como funciona o desconto de 3% para a Segurança Social e o que ele lhe garante.",
+    cardGo:"Abrir →",
+    ctaTitle:"Crie uma conta gratuita",
+    ctaText:"Inicie sessão para guardar os seus cálculos e aceder às novas funcionalidades da plataforma à medida que forem chegando.",
+    ctaBtn:"Criar conta",
+    foot1:"© 2026 Double B Technologies · Ferramenta informativa não oficial",
+    foot2:"Feito para Moçambique",
+    footTag:"Estimativa gratuita de IRPS, INSS e salário líquido em Moçambique.",
+    login:"Entrar", signup:"Criar conta", logout:"Sair",
+    emailLabel:"Email", passLabel:"Palavra-passe", orDivider:"ou",
+    google:"Continuar com Google",
+    titleLogin:"Entrar na sua conta", titleSignup:"Criar a sua conta",
+    subLogin:"Aceda para guardar os seus cálculos.",
+    subSignup:"Crie uma conta gratuita em segundos.",
+    btnLogin:"Entrar", btnSignup:"Criar conta",
+    greet:"Olá",
+    okSignup:"Conta criada com sucesso!",
+    notConfig:"O login ainda não está configurado. É necessário colar as chaves do Firebase no código (instruções incluídas).",
+    errEmail:"Email inválido.",
+    errWeak:"A palavra-passe deve ter pelo menos 6 caracteres.",
+    errInUse:"Este email já tem conta. Tente entrar.",
+    errCred:"Email ou palavra-passe incorretos.",
+    errPopup:"Janela do Google fechada antes de concluir.",
+    errGeneric:"Ocorreu um erro. Tente novamente.",
+    faq:[
+      ["O que é o IRPS?","O IRPS — Imposto sobre o Rendimento das Pessoas Singulares — é o imposto que incide sobre os rendimentos dos trabalhadores em Moçambique. No caso dos salários, é retido na fonte: a entidade empregadora desconta-o todos os meses antes de pagar o salário."],
+      ["O IRPS incide só sobre o salário base?","Não. O IRPS é calculado sobre o rendimento ilíquido total do mês, o que inclui o salário base mais bónus, subsídios e outras retribuições. Por isso esta calculadora soma essas parcelas antes de aplicar a tabela."],
+      ["Quanto desconto para o INSS?","A contribuição do trabalhador para a Segurança Social (INSS) é de 3% sobre o salário ilíquido. A entidade empregadora contribui adicionalmente com a sua própria quota."],
+      ["Como contam os dependentes?","Cada dependente dá direito a um abatimento que reduz o IRPS a pagar. Quanto mais dependentes declarar, até ao limite previsto na tabela, menor é o imposto retido."],
+      ["Preciso de criar conta para usar a calculadora?","Não. A calculadora é totalmente gratuita e funciona sem registo. A conta serve apenas para, no futuro, guardar e rever os seus cálculos."]
+    ]
+  },
+  en:{
+    brand:"IRPS&nbsp;Calculator", navHome:"Calculator", navMin:"Minimum Wage", navTsu:"TSU", navInss:"INSS",
+    eyebrow:"Mozambique · Updated 2026",
+    h1:"How much do you <em>actually</em> take home?",
+    lede:"Enter your base salary and find out, in seconds, the IRPS withheld, the INSS contribution and your net pay. Free, no sign-up.",
+    yourData:"Your details", lblBase:"Monthly base salary",
+    lblExtra:'Bonuses, allowances and other earnings <span class="hint">(optional)</span>',
+    lblDeps:"Number of dependants",
+    lblOutros:'Other deductions <span class="hint">(optional)</span>',
+    yourResult:"Your result", netLabel:"Net salary", perMonth:"MT / month",
+    rGross:"Gross total", rInss:"INSS (3%)", rIrps:"IRPS (withheld at source)",
+    rOutros:"Other deductions", rNet:"Net pay",
+    annual:n=>n+" MT per year (×12)", rate:p=>"Effective IRPS rate: "+p+"%",
+    kHow:"Transparency", hHow:"How IRPS is calculated",
+    pHow:"IRPS is worked out in brackets. A fixed amount from the relevant bracket is applied to your income, plus a marginal rate on the portion above that bracket's threshold. Finally, an allowance is deducted for each dependant. The highlighted row shows the bracket your salary falls into.",
+    thIncome:"Monthly income (MT)", thFixed:"Fixed amount", thRate:"Marginal rate",
+    disc:'This tool gives an <strong>estimate</strong> based on the IRPS withholding table. It does not replace advice from the Tax Authority (AT) or your employer. Always confirm the figures on your official payslip and check the table in force for the current year.',
+    kFaq:"Frequently asked questions", hFaq:"Everything you need to know",
+    toolsKicker:"More tools", toolsTitle:"Explore the rest of the platform",
+    toolsLead:"The IRPS calculator is just the start. These pages help you better understand your salary and your rights in Mozambique.",
+    card1Title:"Minimum Wage", card1Desc:"The legal minimum wage for each sector and a checker for your own pay.",
+    card2Title:"TSU — Public Service", card2Desc:"The Single Salary Table and a calculator for your placement level and salary.",
+    card3Title:"INSS", card3Desc:"How the 3% Social Security contribution works and what it guarantees you.",
+    cardGo:"Open →",
+    ctaTitle:"Create a free account",
+    ctaText:"Sign in to save your calculations and access new platform features as they arrive.",
+    ctaBtn:"Sign up",
+    foot1:"© 2026 Double B Technologies · Unofficial informational tool",
+    foot2:"Made for Mozambique",
+    footTag:"Free estimate of IRPS, INSS and net salary in Mozambique.",
+    login:"Log in", signup:"Sign up", logout:"Log out",
+    emailLabel:"Email", passLabel:"Password", orDivider:"or",
+    google:"Continue with Google",
+    titleLogin:"Log in to your account", titleSignup:"Create your account",
+    subLogin:"Sign in to save your calculations.",
+    subSignup:"Create a free account in seconds.",
+    btnLogin:"Log in", btnSignup:"Create account",
+    greet:"Hi",
+    okSignup:"Account created successfully!",
+    notConfig:"Login is not configured yet. The Firebase keys must be pasted into the code (instructions included).",
+    errEmail:"Invalid email.",
+    errWeak:"Password must be at least 6 characters.",
+    errInUse:"This email already has an account. Try logging in.",
+    errCred:"Incorrect email or password.",
+    errPopup:"Google window closed before finishing.",
+    errGeneric:"Something went wrong. Please try again.",
+    faq:[
+      ["What is IRPS?","IRPS — Personal Income Tax (Imposto sobre o Rendimento das Pessoas Singulares) — is the tax charged on workers' income in Mozambique. For salaries it is withheld at source: the employer deducts it every month before paying you."],
+      ["Does IRPS apply only to the base salary?","No. IRPS is calculated on the total gross income for the month, which includes the base salary plus bonuses, allowances and other earnings. That is why this calculator adds those amounts before applying the table."],
+      ["How much is the INSS deduction?","The employee's contribution to Social Security (INSS) is 3% of the gross salary. The employer also contributes its own separate share."],
+      ["How do dependants count?","Each dependant gives an allowance that lowers the IRPS due. The more dependants you declare, up to the table's limit, the lower the tax withheld."],
+      ["Do I need an account to use the calculator?","No. The calculator is completely free and works without sign-up. An account is only for saving and reviewing your calculations in the future."]
+    ]
+  }
+};
+
+let lang='pt', deps=0, authMode='login';
+
+/* ---------- IRPS ---------- */
+function escalaoDe(r){let i=0;for(let k=0;k<ESCALOES.length;k++){if(r>=ESCALOES[k].limite)i=k;}return i;}
+function calcIRPS(r,d){const e=ESCALOES[escalaoDe(r)];let v=e.fixa+(r-e.limite)*e.taxa;if(r>=21000)v-=ABATIMENTO[Math.min(d,4)];return Math.max(0,v);}
+const num=s=>Number(String(s).replace(/[^\d.]/g,''))||0;
+const fmt=n=>Math.round(n).toLocaleString('pt-PT').replace(/\u00A0/g,' ');
+
+function buildTable(){
+  const tb=document.querySelector('#brkTable tbody');tb.innerHTML='';
+  ESCALOES.forEach((e,i)=>{
+    const ate=i<ESCALOES.length-1?fmt(ESCALOES[i+1].limite):'∞';
+    const faixa=i===0?'0 — '+fmt(ESCALOES[1].limite):fmt(e.limite)+' — '+ate;
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+faixa+'</td><td>'+fmt(e.fixa)+' MT</td><td>'+(e.taxa*100)+'%</td>';
+    tb.appendChild(tr);
+  });
+}
+function buildFaq(){
+  const list=document.getElementById('faqList');list.innerHTML='';
+  I18N[lang].faq.forEach((qa,i)=>{
+    const d=document.createElement('details');if(i===0)d.open=true;
+    d.innerHTML='<summary>'+qa[0]+'</summary><p>'+qa[1]+'</p>';
+    list.appendChild(d);
+  });
+}
+function render(){
+  const t=I18N[lang];
+  const gross=num(base_el.value)+num(extra_el.value),
+        outros=num(outros_el.value),
+        inss=gross*INSS_TAXA, irps=calcIRPS(gross,deps),
+        net=gross-inss-irps-outros, rate=gross>0?(irps/gross*100):0;
+  gross_el.textContent=fmt(gross);
+  inss_el.textContent='− '+fmt(inss);
+  irps_el.textContent='− '+fmt(irps);
+  oth_el.textContent='− '+fmt(outros);
+  net_el.textContent=fmt(net); net2_el.textContent=fmt(net);
+  annual_el.textContent=t.annual(fmt(net*12));
+  rate_el.textContent=t.rate(rate.toFixed(1));
+  const act=escalaoDe(gross);
+  document.querySelectorAll('#brkTable tbody tr').forEach((tr,idx)=>tr.classList.toggle('active',idx===act));
+}
+
+/* ---------- idioma ---------- */
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=(l==='pt')?'pt-MZ':'en';
+  document.getElementById('pt').classList.toggle('on',l==='pt');
+  document.getElementById('en').classList.toggle('on',l==='en');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(I18N[l][k]!==undefined) el.innerHTML=I18N[l][k];
+  });
+  document.title=(l==='pt')
+    ?'Calculadora de IRPS Moçambique 2026 — Salário Líquido, INSS e Imposto'
+    :'IRPS Calculator Mozambique 2026 — Net Salary, INSS and Income Tax';
+  buildFaq(); render(); refreshAuthText();
+}
+
+/* ============================================================
+   2)  AUTENTICAÇÃO  (Firebase)
+   ============================================================ */
+let auth=null, authReady=false;
+const isPlaceholder = firebaseConfig.apiKey.indexOf("COLE_AQUI")===0;
+try{
+  if(!isPlaceholder && typeof firebase!=='undefined'){
+    firebase.initializeApp(firebaseConfig);
+    auth=firebase.auth();
+    authReady=true;
+    auth.onAuthStateChanged(u=>renderUser(u));
+  }
+}catch(e){ authReady=false; }
+
+function renderUser(u){
+  const box=document.getElementById('userBox'),
+        btn=document.getElementById('loginBtn');
+  if(u){
+    btn.style.display='none';
+    box.style.display='flex';
+    const name=u.displayName||u.email||'';
+    document.getElementById('uname').textContent=name;
+    document.getElementById('avatar').textContent=(name.trim()[0]||'U').toUpperCase();
+  }else{
+    btn.style.display='';
+    box.style.display='none';
+  }
+}
+document.getElementById('logoutBtn').onclick=()=>{ if(auth) auth.signOut(); };
+
+function openAuth(mode){ switchTab(mode||'login'); document.getElementById('overlay').classList.add('show'); }
+function closeAuth(){
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('authMsg').className='auth-msg';
+  document.getElementById('authEmail').value='';
+  document.getElementById('authPass').value='';
+}
+document.getElementById('overlay').addEventListener('click',e=>{ if(e.target.id==='overlay') closeAuth(); });
+
+function switchTab(mode){
+  authMode=mode;
+  document.getElementById('tabLogin').classList.toggle('on',mode==='login');
+  document.getElementById('tabSignup').classList.toggle('on',mode==='signup');
+  document.getElementById('authMsg').className='auth-msg';
+  refreshAuthText();
+}
+function refreshAuthText(){
+  const t=I18N[lang];
+  document.getElementById('authTitle').textContent = authMode==='login'?t.titleLogin:t.titleSignup;
+  document.getElementById('authSub').textContent   = authMode==='login'?t.subLogin:t.subSignup;
+  document.getElementById('authSubmit').textContent= authMode==='login'?t.btnLogin:t.btnSignup;
+  document.getElementById('authPass').autocomplete = authMode==='login'?'current-password':'new-password';
+}
+function showMsg(text,type){
+  const m=document.getElementById('authMsg');
+  m.textContent=text; m.className='auth-msg '+type;
+}
+function mapError(code){
+  const t=I18N[lang];
+  if(code==='auth/invalid-email') return t.errEmail;
+  if(code==='auth/weak-password'||code==='auth/missing-password') return t.errWeak;
+  if(code==='auth/email-already-in-use') return t.errInUse;
+  if(['auth/invalid-credential','auth/wrong-password','auth/user-not-found','auth/invalid-login-credentials'].includes(code)) return t.errCred;
+  if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request') return t.errPopup;
+  return t.errGeneric;
+}
+function submitAuth(){
+  const t=I18N[lang];
+  if(!authReady){ showMsg(t.notConfig,'err'); return; }
+  const email=document.getElementById('authEmail').value.trim();
+  const pass=document.getElementById('authPass').value;
+  if(!email||!pass){ showMsg(t.errGeneric,'err'); return; }
+  const btn=document.getElementById('authSubmit'); btn.disabled=true;
+  const done=()=>{ btn.disabled=false; };
+  const op = authMode==='login'
+    ? auth.signInWithEmailAndPassword(email,pass)
+    : auth.createUserWithEmailAndPassword(email,pass);
+  op.then(()=>{
+    done();
+    if(authMode==='signup'){ showMsg(t.okSignup,'ok'); setTimeout(closeAuth,900); }
+    else closeAuth();
+  }).catch(err=>{ done(); showMsg(mapError(err.code),'err'); });
+}
+function googleAuth(){
+  const t=I18N[lang];
+  if(!authReady){ showMsg(t.notConfig,'err'); return; }
+  const provider=new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider)
+    .then(()=>closeAuth())
+    .catch(err=>showMsg(mapError(err.code),'err'));
+}
+
+/* ---------- referências + eventos ---------- */
+const base_el=document.getElementById('base'),
+      extra_el=document.getElementById('extra'),
+      outros_el=document.getElementById('outros'),
+      gross_el=document.getElementById('gross'),
+      inss_el=document.getElementById('inss'),
+      irps_el=document.getElementById('irps'),
+      oth_el=document.getElementById('oth'),
+      net_el=document.getElementById('net'),
+      net2_el=document.getElementById('net2'),
+      annual_el=document.getElementById('annual'),
+      rate_el=document.getElementById('rateTxt');
+
+[base_el,extra_el,outros_el].forEach(el=>{
+  el.addEventListener('input',()=>{
+    const raw=el.value.replace(/[^\d]/g,'');
+    el.value=raw?Number(raw).toLocaleString('pt-PT').replace(/\u00A0/g,' '):'';
+    render();
+  });
+});
+document.getElementById('deps').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  deps=+e.target.dataset.d;
+  document.querySelectorAll('#deps button').forEach(b=>b.classList.toggle('on',b===e.target));
+  render();
+});
+document.getElementById('authPass').addEventListener('keydown',e=>{ if(e.key==='Enter') submitAuth(); });
+
+buildTable();
+setLang('pt');
+</script>
+</body>
+</html>
